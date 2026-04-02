@@ -1,0 +1,28 @@
+---
+import { getCollection } from "astro:content";
+
+const experiencias = await getCollection('experiencia');
+
+---
+
+{experiencias.map(ex => (
+    <div class="text-red-600 border-2 w-fit p-8">
+        <div>
+            <h1>{ex.data.empresa}</h1>
+            <h2>{ex.data.puesto}</h2>
+            <p>{ex.data.fechaInicio}</p>
+            <p>{ex.data.fechaFin}</p>
+        </div>
+    </div>
+)
+    
+)}
+
+<style>
+
+.hola{
+    display: flex;
+    color: red;
+}
+
+</style>

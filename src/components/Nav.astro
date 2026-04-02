@@ -1,0 +1,88 @@
+---
+
+import { Menu, IdCard } from 'lucide-astro';
+
+---
+
+<div class="flex justify-center">
+
+    <!-- Móvil -->
+    <div class="flex flex-col items-center md:hidden gap-3 absolute">
+        <button id="menu-btn" class="p-3 bg-[#000000C4] rounded-2xl">
+            <Menu color="#FFFFFF8F"/>
+        </button>
+        <ul id="menu-movil" class="menu-movil text-[20px] flex-col py-3 px-3 w-[80vw] bg-[#000000C4] text-[#FFFFFF8F] rounded-2xl font-bold">
+            <li><a href="#sobremi" class="flex gap-2 items-center justify-center"><IdCard />Sobre mi</a></li>
+            <li><a href="#proyectos" class="flex gap-2 items-center justify-center">/proyectos</a></li>
+            <li><a href="#tecnologias" class="flex gap-2 items-center justify-center">#tecnologias</a></li>
+            <li><a href="#contacto" class="flex gap-2 items-center justify-center">.contacto</a></li>
+        </ul>
+    </div>
+
+    <!-- Desktop -->
+    <nav class="py-3 px-5 border w-fit rounded-3xl bg-[#000000C4] text-white absolute hidden md:block">
+        <ul class="flex gap-10">
+            <li><a href="#sobremi">&lt;sobreMi&gt;</a></li>
+            <li><a href="#proyectos">/proyectos</a></li>
+            <li><a href="#tecnologias">#tecnologias</a></li>
+            <li><a href="#contacto">.contacto</a></li>
+        </ul>
+    </nav>
+</div>
+
+<style>
+
+@keyframes navAbajo {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes menuAbajo {
+  from { transform: translateY(-30%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+
+    nav{
+        font-family: "Fira Code", monospace;
+        font-optical-sizing: auto;
+        font-weight: 600;
+        font-style: normal;
+        opacity: 0;
+        animation: navAbajo 1s ease forwards ;
+        animation-delay: 0.5s;
+    }
+
+    .menu-movil{
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(-30px);
+        transition: max-height 0.4s ease, opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .menu-movil.open{
+        max-height: 300px;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    button{
+        animation: navAbajo 1s ease forwards ;
+    }
+
+
+
+    li a:hover{
+        color: #E8C700C2;
+    }
+</style>
+
+<script>
+    const btn = document.querySelector("#menu-btn")
+    const menu = document.querySelector("#menu-movil");
+
+    btn.addEventListener("click", () => {
+        menu.classList.toggle("open");
+    })
+</script>
