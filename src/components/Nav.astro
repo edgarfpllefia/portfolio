@@ -27,12 +27,12 @@ import jsonIcon from '../assets/json.png';
     </div>
 
     <!-- Desktop -->
-    <nav class="w-fit rounded-3xl bg-[#000000C4] text-white absolute hidden md:flex overflow-hidden">
-        <a href="#sobremi" class="tab active"><Image src={htmlIcon} alt="html icon" width={20} height={20} /> sobreMi.html</a>
-        <a href="#proyectos" class="tab"><Image src={astroIcon} alt="astro icon" width={20} height={20} class="astro-icon" /> proyectos.astro</a>
-        <a href="#tecnologias" class="tab"><Image src={tsIcon} alt="ts icon" width={20} height={20} />tecnologias.ts</a>
-        <a href="#experiencia" class="tab"><Image src={jsIcon} alt="js icon" width={20} height={20} /> experiencia.js</a>
-        <a href="#contacto" class="tab"><Image src={jsonIcon} alt="json icon" width={20} height={20} /> contacto.json</a>
+    <nav class="w-fit bg-[#000000C4] text-white absolute hidden md:flex overflow-hidden shadow-[0_8px_32px_rgba(255,100,0,0.3)]">
+        <a href="#sobremi" class="tab active"><Image src={htmlIcon} alt="html icon" width={20} height={20} /> sobreMi.html<span class="tab-close">✕</span></a>
+        <a href="#proyectos" class="tab"><Image src={astroIcon} alt="astro icon" width={20} height={20} class="astro-icon" /> proyectos.astro<span class="tab-close">✕</span></a>
+        <a href="#tecnologias" class="tab"><Image src={tsIcon} alt="ts icon" width={20} height={20} />tecnologias.ts<span class="tab-close">✕</span></a>
+        <a href="#experiencia" class="tab"><Image src={jsIcon} alt="js icon" width={20} height={20} /> experiencia.js<span class="tab-close">✕</span></a>
+        <a href="#contacto" class="tab"><Image src={jsonIcon} alt="json icon" width={20} height={20} /> contacto.json<span class="tab-close">✕</span></a>
     </nav>
 </div>
 
@@ -108,10 +108,29 @@ import jsonIcon from '../assets/json.png';
         background-color: #3c3c3c;
         color: #ffffff;
         border-top-color: #007acc;
+        box-shadow: 0 4px 15px rgba(255, 100, 0, 0.5);
     }
 
     .astro-icon {
         filter: brightness(0) invert(1);
+    }
+
+    .tab-close {
+        margin-left: 6px;
+        font-size: 12px;
+        color: transparent;
+        width: 14px;
+        display: inline-block;
+        text-align: center;
+        transition: color 0.2s;
+    }
+
+    .tab:hover .tab-close {
+        color: #969696;
+    }
+
+    .tab.active .tab-close {
+        color: #ffffff;
     }
 
     .tab-movil {
