@@ -1,6 +1,12 @@
 ---
 
-import { Menu, IdCard } from 'lucide-astro';
+import { Menu } from 'lucide-astro';
+import { Image } from 'astro:assets';
+import astroIcon from '../assets/astro.svg';
+import htmlIcon from '../assets/html.svg';
+import tsIcon from '../assets/ts.svg';
+import jsIcon from '../assets/js.svg';
+import jsonIcon from '../assets/json.png';
 
 ---
 
@@ -11,22 +17,22 @@ import { Menu, IdCard } from 'lucide-astro';
         <button id="menu-btn" class="p-3 bg-[#000000C4] rounded-2xl">
             <Menu color="#FFFFFF8F"/>
         </button>
-        <ul id="menu-movil" class="menu-movil text-[20px] flex-col py-3 px-3 w-[80vw] bg-[#000000C4] text-[#FFFFFF8F] rounded-2xl font-bold">
-            <li><a href="#sobremi" class="flex gap-2 items-center justify-center"><IdCard />Sobre mi</a></li>
-            <li><a href="#proyectos" class="flex gap-2 items-center justify-center">/proyectos</a></li>
-            <li><a href="#tecnologias" class="flex gap-2 items-center justify-center">#tecnologias</a></li>
-            <li><a href="#contacto" class="flex gap-2 items-center justify-center">.contacto</a></li>
+        <ul id="menu-movil" class="menu-movil text-[14px] flex-col w-[80vw] bg-[#000000C4] text-[#969696] rounded-2xl font-semibold overflow-hidden">
+            <li><a href="#sobremi" class="tab-movil flex gap-2 items-center justify-center"><Image src={htmlIcon} alt="html icon" width={16} height={16} /> sobreMi.html</a></li>
+            <li><a href="#proyectos" class="tab-movil flex gap-2 items-center justify-center"><Image src={astroIcon} alt="astro icon" width={16} height={16} class="astro-icon" /> proyectos.astro</a></li>
+            <li><a href="#tecnologias" class="tab-movil flex gap-2 items-center justify-center"><Image src={tsIcon} alt="ts icon" width={16} height={16} /> tecnologias.ts</a></li>
+            <li><a href="#experiencia" class="tab-movil flex gap-2 items-center justify-center"><Image src={jsIcon} alt="js icon" width={16} height={16} /> experiencia.js</a></li>
+            <li><a href="#contacto" class="tab-movil flex gap-2 items-center justify-center"><Image src={jsonIcon} alt="json icon" width={16} height={16} /> contacto.json</a></li>
         </ul>
     </div>
 
     <!-- Desktop -->
-    <nav class="py-3 px-5 border w-fit rounded-3xl bg-[#000000C4] text-white absolute hidden md:block">
-        <ul class="flex gap-10">
-            <li><a href="#sobremi">&lt;sobreMi&gt;</a></li>
-            <li><a href="#proyectos">/proyectos</a></li>
-            <li><a href="#tecnologias">#tecnologias</a></li>
-            <li><a href="#contacto">.contacto</a></li>
-        </ul>
+    <nav class="w-fit rounded-3xl bg-[#000000C4] text-white absolute hidden md:flex overflow-hidden">
+        <a href="#sobremi" class="tab active"><Image src={htmlIcon} alt="html icon" width={20} height={20} /> sobreMi.html</a>
+        <a href="#proyectos" class="tab"><Image src={astroIcon} alt="astro icon" width={20} height={20} class="astro-icon" /> proyectos.astro</a>
+        <a href="#tecnologias" class="tab"><Image src={tsIcon} alt="ts icon" width={20} height={20} />tecnologias.ts</a>
+        <a href="#experiencia" class="tab"><Image src={jsIcon} alt="js icon" width={20} height={20} /> experiencia.js</a>
+        <a href="#contacto" class="tab"><Image src={jsonIcon} alt="json icon" width={20} height={20} /> contacto.json</a>
     </nav>
 </div>
 
@@ -74,15 +80,70 @@ import { Menu, IdCard } from 'lucide-astro';
 
 
     li a:hover{
-        color: #E8C700C2;
+        color: white;
+    }
+
+    .tab {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 16px;
+        color: #969696;
+        text-decoration: none;
+        font-family: 'Fira Code', monospace;
+        font-size: 13px;
+        font-weight: 600;
+        border-top: 2px solid transparent;
+        border-right: 1px solid #3c3c3c;
+        transition: background-color 0.2s, color 0.2s, border-top-color 0.2s;
+    }
+
+    .tab:hover {
+        background-color: #3c3c3c;
+        color: #ffffff;
+        border-top-color: #007acc;
+    }
+
+    .tab.active {
+        background-color: #3c3c3c;
+        color: #ffffff;
+        border-top-color: #007acc;
+    }
+
+    .astro-icon {
+        filter: brightness(0) invert(1);
+    }
+
+    .tab-movil {
+        padding: 12px 16px;
+        color: #969696;
+        text-decoration: none;
+        font-family: 'Fira Code', monospace;
+        font-size: 14px;
+        border-left: 2px solid transparent;
+        transition: background-color 0.2s, color 0.2s, border-left-color 0.2s;
+    }
+
+    .tab-movil:hover {
+        background-color: #3c3c3c;
+        color: #ffffff;
+        border-left-color: #007acc;
     }
 </style>
 
 <script>
-    const btn = document.querySelector("#menu-btn")
+    const btn = document.querySelector("#menu-btn");
     const menu = document.querySelector("#menu-movil");
+    const tabs = document.querySelectorAll(".tab");
 
     btn.addEventListener("click", () => {
         menu.classList.toggle("open");
-    })
+    });
+
+    tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+            tabs.forEach(t => t.classList.remove("active"));
+            tab.classList.add("active");
+        });
+    });
 </script>
